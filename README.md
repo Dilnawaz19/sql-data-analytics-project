@@ -1,7 +1,9 @@
 📊 Sales & Customer Data Analytics SQL Project
+
 A comprehensive MySQL exploratory data analysis (EDA) and reporting project built on a star-schema sales warehouse (`baraa.fact_sales`, `baraa.dim_customers`, and `baraa.dim_products`). This repository contains analytical queries covering time-series trends, cumulative running totals, year-over-year product performance, category revenue contributions, customer/product segmentation, and reusable reporting views.
 ---
 🗂️ Database Schema
+
 `baraa.fact_sales` — Transactional order records (`order_number`, `order_date`, `customer_key`, `product_key`, `sales_amount`, `quantity`).
 `baraa.dim_customers` — Customer demographic attributes (`customer_key`, `customer_number`, `first_name`, `last_name`, `birthdate`).
 `baraa.dim_products` — Product catalog and pricing details (`product_key`, `product_id`, `product_name`, `category`, `subcategory`, `cost`).
