@@ -1,16 +1,22 @@
-📊 Sales & Customer Data Analytics SQL Project
+# 📊 Sales & Customer Data Analytics SQL Project
 
 A comprehensive MySQL exploratory data analysis (EDA) and reporting project built on a star-schema sales warehouse (`baraa.fact_sales`, `baraa.dim_customers`, and `baraa.dim_products`). This repository contains analytical queries covering time-series trends, cumulative running totals, year-over-year product performance, category revenue contributions, customer/product segmentation, and reusable reporting views.
----
-🗂️ Database Schema
 
-`baraa.fact_sales` — Transactional order records (`order_number`, `order_date`, `customer_key`, `product_key`, `sales_amount`, `quantity`).
-`baraa.dim_customers` — Customer demographic attributes (`customer_key`, `customer_number`, `first_name`, `last_name`, `birthdate`).
-`baraa.dim_products` — Product catalog and pricing details (`product_key`, `product_id`, `product_name`, `category`, `subcategory`, `cost`).
 ---
-🔍 Analytical SQL Queries
-1. Sales, Quantity & Customers by Year and Month
+
+## 🗂️ Database Schema
+
+- **`baraa.fact_sales`** — Transactional order records (`order_number`, `order_date`, `customer_key`, `product_key`, `sales_amount`, `quantity`).
+- **`baraa.dim_customers`** — Customer demographic attributes (`customer_key`, `customer_number`, `first_name`, `last_name`, `birthdate`).
+- **`baraa.dim_products`** — Product catalog and pricing details (`product_key`, `product_id`, `product_name`, `category`, `subcategory`, `cost`).
+
+---
+
+## 🔍 Analytical SQL Queries
+
+### 1. Sales, Quantity & Customers by Year and Month
 Tracks monthly business volume, active customer counts, and revenue over time.
+
 ~~~sql
 -- Write a Query to find total_customers, total_quantity, total_sales by Year & month
 SELECT
@@ -25,9 +31,12 @@ WHERE order_date IS NOT NULL
 GROUP BY Years, Month_Num, Months
 ORDER BY Years ASC, Month_Num ASC;
 ~~~
+
 ---
-2. Monthly Sales & Cumulative Running Total
+
+### 2. Monthly Sales & Cumulative Running Total
 Calculates monthly sales alongside a window-function running total across months.
+
 ~~~sql
 -- Calculate the total sales per month and the running total of sales over time
 SELECT
@@ -45,9 +54,12 @@ GROUP BY
 ORDER BY
     MONTH(order_date);
 ~~~
+
 ---
-3. Yearly Product Performance (YoY & Average Comparison)
+
+### 3. Yearly Product Performance (YoY & Average Comparison)
 Compares each product's annual sales against both its historical average and its prior year's sales using CTEs and `LAG()`.
+
 ~~~sql
 -- Analyze the yearly performance of products by comparing each product's sales
 -- to both its average sales performance and the previous year's sales.
@@ -95,9 +107,12 @@ ORDER BY
     product_name,
     Years;
 ~~~
+
 ---
-4. Part-to-Whole Analysis: Category Contribution to Overall Sales
+
+### 4. Part-to-Whole Analysis: Category Contribution to Overall Sales
 Determines which product categories drive the largest percentage share of total revenue.
+
 ~~~sql
 -- Which categories contribute the most to overall sales
 WITH my_cte AS (
@@ -118,9 +133,12 @@ SELECT
 FROM my_cte
 ORDER BY total_sales DESC;
 ~~~
+
 ---
-5. Product Cost Range Segmentation
+
+### 5. Product Cost Range Segmentation
 Buckets products into cost tiers and counts how many products fall into each range.
+
 ~~~sql
 -- Segment products into cost ranges and count how many products fall into each segment
 WITH my_cte AS (
@@ -144,9 +162,12 @@ FROM my_cte
 GROUP BY segmentation
 ORDER BY segmentation;
 ~~~
+
 ---
-6. Customer Spending Behavior Segmentation
-Classifies customers into VIP, Regular, and New segments based on purchase lifespan and total spend.
+
+### 6. Customer Spending Behavior Segmentation
+Classifies customers into **VIP**, **Regular**, and **New** segments based on purchase lifespan and total spend.
+
 ~~~sql
 -- Group customers into three segments based on their spending behavior:
 -- VIP: at least 12 months of history and spending more than €5,000.
@@ -191,10 +212,14 @@ FROM segmented_customers
 GROUP BY customer_segment
 ORDER BY total_customers DESC;
 ~~~
+
 ---
-📈 Reporting Views
-7. Customer Report View (`baraa.report_customers`)
+
+## 📈 Reporting Views
+
+### 7. Customer Report View (`baraa.report_customers`)
 Consolidates customer demographics, age groups, spending tiers, order metrics, recency, average order value (AOV), and average monthly spend into a reusable view.
+
 ~~~sql
 -- 1. Gathers essential fields such as names, ages, and transaction details.
 -- 2. Segments customers into categories (VIP, Regular, New) and age groups.
@@ -276,9 +301,12 @@ segmentation AS (
 SELECT *
 FROM segmentation;
 ~~~
+
 ---
-8. Product Report View (`baraa.report_products`)
+
+### 8. Product Report View (`baraa.report_products`)
 Consolidates product attributes, performance tiers, sales metrics, unique customer reach, recency, average order revenue (AOR), and average monthly revenue into a reusable view.
+
 ~~~sql
 -- 1. Gathers essential fields such as product name, category, subcategory, and cost.
 -- 2. Segments products by revenue to identify High-Performers, Mid-Range, or Low-Performers.
