@@ -6,7 +6,7 @@ A comprehensive MySQL exploratory data analysis (EDA) and reporting project buil
 
 ## 🗂️ Database Schema
 
-![Database Schema EER Diagram](model.jpg)
+![Database Schema EER Diagram](database/model.jpg)
 
 - **`baraa.fact_sales`** — Transactional order records (`order_number`, `product_key`, `customer_key`, `order_date`, `shipping_date`, `due_date`, `sales_amount`, `quantity`, `price`).
 - **`baraa.dim_customers`** — Customer demographic attributes (`customer_key`, `customer_id`, `customer_number`, `first_name`, `last_name`, `country`, `marital_status`, `gender`, `birthdate`, `create_date`).
